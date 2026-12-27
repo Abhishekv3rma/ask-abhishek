@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Abhishek</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px; line-height: 1.6; color: #1c2430; background: #f7f8fa; }
+    .card { background: #fff; border: 1px solid #dde1e7; border-radius: 12px; padding: 16px 20px; margin: 12px 0; }
+    .card h3 { margin: 0 0 6px; }
+    .card p { margin: 0; }
+    .note { font-size: 14px; color: #566070; }
+  </style>
+</head>
+<body>
+  <h1>Hi, I'm Abhishek</h1>
+  <p>Ask the chat about my projects and skills.</p>
+
+  <aiconnect-chat variant="inline"
+    system="You answer visitors' questions about Abhishek's work. Always call get_profile first and use only what it returns. If the answer is not there, say you don't know. Keep answers short.">
+  </aiconnect-chat>
+  <p class="note">Please don't type private information. Free AI models may use questions for training.</p>
+
+  <h2>Projects</h2>
+  <div id="projects"></div>
+
+  <script>
+    const profile = {
+      name: "Abhishek",
+      skills: [],
+      projects: [
+        {
+          name: "Ask Abhishek",
+          about: "A portfolio page with an AI chat, built with TensorPass AI Connect and hosted on GitHub Pages."
+        }
+      ]
+    };
+
+    for (const project of profile.projects) {
+      const card = document.createElement("div");
+      card.className = "card";
+      const title = document.createElement("h3");
+      title.textContent = project.name;
+      const about = document.createElement("p");
+      about.textContent = project.about;
+      card.append(title, about);
+      document.getElementById("projects").append(card);
+    }
+
+    document.querySelector("aiconnect-chat").tools = {
+      async listTools() {
+        return [{
+          name: "get_profile",
+          description: "Returns Abhishek's skills and projects.",
+          inputSchema: { type: "object", properties: {} }
+        }];
+      },
+      async callTool(name) {
+        if (name !== "get_profile") throw new Error("Unknown tool: " + name);
+        return JSON.stringify(profile);
+      }
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    data-site-key="tpk_noMELe6zG1_l1vE11Zdy40GR" defer></script>
+</body>
+</html>
