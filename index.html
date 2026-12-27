@@ -14,7 +14,8 @@
 </head>
 <body>
   <h1>Hi, I'm Abhishek</h1>
-  <p>Ask the chat about my projects and skills.</p>
+  <p>I'm a software tester with experience testing AI features. I work on requirements (FRS/SRS), testing and QA, and project coordination.</p>
+   <p>Ask the chat about my projects and skills.</p>
 
   <aiconnect-chat variant="inline"
     system="You answer visitors' questions about Abhishek's work. Always call get_profile first and use only what it returns. If the answer is not there, say you don't know. Keep answers short.">
@@ -26,16 +27,20 @@
 
   <script>
     const profile = {
-      name: "Abhishek",
-      skills: ["SKILL 1", "SKILL 2", "SKILL 3"],
+     name: "Abhishek",
+      jobTitle: "Software Tester",
+      skills: ["Requirements (FRS/SRS)", "Testing and QA", "Testing AI features", "Project coordination"],
       projects: [
         {
-          name: "PROJECT NAME",
-          about: "What it does, and what I did on it."
+          name: "AI on a government website",
+          about: "Implemented AI on a government website and tested it."
+        },
+        {
+          name: "Ask Abhishek",
+          about: "A portfolio page with an AI chat, built with TensorPass AI Connect and hosted on GitHub Pages."
         }
       ]
     };
-
     for (const project of profile.projects) {
       const card = document.createElement("div");
       card.className = "card";
